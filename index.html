@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6554c0">
+  <meta name="description" content="Seu painel pessoal de treinos, exercícios, séries e evolução.">
+  <title>Meu Treino | Painel fitness</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="topline"><span class="brand">MEU TREINO</span><span id="today"></span></div>
+    <h1>Seu foco. Sua evolução. 💜</h1>
+    <p>Organize seus treinos, marque cada série e acompanhe sua evolução.</p>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" aria-label="Resumo">
+      <article class="stat"><strong id="weekCount">0/3</strong><span>Treinos concluídos nesta semana</span></article>
+      <article class="stat"><strong id="exerciseCount">0/7</strong><span>Séries concluídas no treino</span></article>
+      <article class="stat"><strong id="totalCount">0</strong><span>Treinos registrados</span></article>
+    </section>
+
+    <div class="layout">
+      <section class="card workout-card">
+        <div class="section-heading">
+          <div><span class="eyebrow">SUA ROTINA</span><h2>Escolha seu treino</h2></div>
+          <span class="today-pill" id="suggestedDay">Treino A</span>
+        </div>
+        <nav class="day-tabs" aria-label="Dias de treino">
+          <button class="tab active" data-day="A">SEGUNDA <b>Treino A</b></button>
+          <button class="tab" data-day="B">QUARTA <b>Treino B</b></button>
+          <button class="tab" data-day="C">SEXTA <b>Treino C</b></button>
+        </nav>
+
+        <div class="workout-heading">
+          <div><span class="eyebrow">SEU PLANO</span><h2 id="workoutTitle">SEGUNDA — A</h2></div>
+          <span class="exercise-total" id="exerciseTotal">7 exercícios</span>
+        </div>
+        <p class="focus" id="focus"></p>
+
+        <div class="progress-label"><span>Progresso do treino</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+
+        <div id="exerciseList" class="exercise-list"></div>
+
+        <div class="button-row">
+          <button class="button primary" id="finishBtn">Finalizar treino</button>
+          <button class="button secondary" id="resetBtn">Reiniciar marcações</button>
+        </div>
+        <p class="save-hint" id="saveMsg">Marque cada série quando terminar. Seus registros ficam salvos neste aparelho.</p>
+      </section>
+
+      <aside class="side-column">
+        <section class="card">
+          <span class="eyebrow">INTERVALO</span><h2>Descanso entre séries</h2>
+          <div class="timer" id="timer">01:00</div>
+          <div class="timer-settings"><label for="seconds">Tempo em segundos</label><input id="seconds" type="number" min="5" max="600" value="60"></div>
+          <div class="button-row">
+            <button class="button primary" id="startTimer">Iniciar</button>
+            <button class="button secondary" id="pauseTimer">Pausar</button>
+            <button class="button ghost" id="resetTimer">Zerar</button>
+          </div>
+          <p class="save-hint">Ajuste o intervalo de acordo com seu planejamento e orientação profissional.</p>
+        </section>
+
+        <section class="card">
+          <span class="eyebrow">SEU REGISTRO</span><h2>Anotações</h2>
+          <label class="sr-only" for="notes">Anotações do treino</label>
+          <textarea id="notes" placeholder="Como foi o treino? Anote cargas, observações e conquistas..."></textarea>
+          <p class="save-hint">As anotações são salvas automaticamente para cada dia.</p>
+        </section>
+
+        <section class="card">
+          <span class="eyebrow">ACOMPANHAMENTO</span><h2>Histórico recente</h2>
+          <div id="history" class="history"><p class="empty">Seus treinos finalizados aparecerão aqui.</p></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card guidance">
+      <span class="eyebrow">LEMBRETES DO PLANO</span>
+      <h2>Antes de começar</h2>
+      <ul>
+        <li>Aquecimento: 5–8 minutos leves e séries preparatórias antes do primeiro exercício.</li>
+        <li>Registre as cargas utilizadas para acompanhar sua evolução.</li>
+        <li>Priorize a execução correta e respeite seus limites.</li>
+      </ul>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>MEU TREINO <span>✦</span> SUA CONSTÂNCIA CONSTRÓI RESULTADOS</footer>
+  <script src="script.js"></script>
+</body>
+</html>
